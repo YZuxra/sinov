@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8-sinf Informatika — Test va Blok-sxema</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--tx:#1b2230;--mut:#5d6778;--bd:#d7dce4;--ac:#1f5fd1;--ok:#1e8e4e;--bad:#c93a3a;
+--decl:#7a3fc4;--io:#1f7ea8;--proc:#c07a10;--cond:#b8402f;--oval:#4b5563}
+@media(prefers-color-scheme:dark){:root{--bg:#12151b;--card:#1b2029;--tx:#e8ebf1;--mut:#9aa4b5;--bd:#303846;--ac:#6ea0ff;--ok:#4cc27f;--bad:#ff7b7b;
+--decl:#b690ec;--io:#5cc0e8;--proc:#e8b04a;--cond:#f0806e;--oval:#a0a8b8}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.6rem;margin:.2em 0}h2{font-size:1.2rem}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:18px;margin:14px 0}
+label{display:block;margin:10px 0 4px;font-weight:600}
+input,select{width:100%;padding:10px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--tx);font:inherit}
+button{padding:10px 16px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--tx);font:inherit;cursor:pointer}
+button.p{background:var(--ac);color:#fff;border-color:var(--ac)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ac);outline-offset:1px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.timer{font-variant-numeric:tabular-nums;font-weight:700}
+.opt{display:block;width:100%;text-align:left;margin:8px 0}
+.opt.sel{border-color:var(--ac);box-shadow:inset 0 0 0 2px var(--ac)}
+.opt.ok{border-color:var(--ok);box-shadow:inset 0 0 0 2px var(--ok)}
+.opt.no{border-color:var(--bad);box-shadow:inset 0 0 0 2px var(--bad)}
+.nav{display:flex;justify-content:space-between;gap:8px;margin-top:14px;flex-wrap:wrap}
+.map{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.map button{width:36px;padding:6px 0}.map .done{background:var(--ac);color:#fff}
+.hidden{display:none}
+.pal{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pal button{border-left-width:6px}
+.row{display:grid;grid-template-columns:110px 1fr auto auto auto;gap:6px;align-items:center;margin:6px 0}
+.tag{font-size:.8rem;font-weight:700}
+.svgbox{overflow-x:auto;border:1px dashed var(--bd);border-radius:8px;background:var(--bg);text-align:center}
+.score{font-size:2.4rem;font-weight:800}
+@media(max-width:560px){.row{grid-template-columns:1fr auto auto auto}.row .tag{grid-column:1/-1}}
+@media print{button,.nav{display:none}}
+</style>
+</head>
+<body>
+<main>
+
+<section id="start">
+  <h1>8-sinf Informatika: test va blok-sxema</h1>
+  <p>Bazada 100 dan ortiq test va 25 ta masala bor. Har safar tasodifiy tanlanadi: 25 ta test (75 ball) va 5 ta blok-sxema topshirig'i (25 ball). Jami 100 ball, vaqt 90 daqiqa.</p>
+  <div class="card">
+    <label for="nm">Ism va familiyangiz</label><input id="nm" autocomplete="name">
+    <label for="cl">Sinf</label>
+    <select id="cl"><option value="">Sinfni tanlang</option><option>8-A</option><option>8-B</option><option>8-V</option><option>8-G</option><option>8-D</option></select>
+    <p id="err" style="color:var(--bad)" class="hidden">Ism va sinfni to'ldiring.</p>
+    <p><button class="p" id="go">Testni boshlash</button></p>
+  </div>
+</section>
+
+<section id="quiz" class="hidden">
+  <div class="bar"><strong id="who"></strong><span class="timer" id="tm">90:00</span><button id="fin1">Yakunlash</button></div>
+  <div class="card">
+    <div class="bar"><strong id="qn"></strong><span id="qp">3 ball</span></div>
+    <h2 id="qt"></h2><div id="qo"></div>
+    <div class="nav"><button id="prev">Oldingi</button><button id="next" class="p">Keyingi</button></div>
+    <div class="map" id="map"></div>
+  </div>
+  <button id="toPrac">Blok-sxema qismiga o'tish</button>
+</section>
+
+<section id="prac" class="hidden">
+  <div class="bar"><strong id="who2"></strong><span class="timer" id="tm2">90:00</span><button id="fin2">Yakunlash</button></div>
+  <div class="card">
+    <div class="bar"><strong id="pn"></strong><span>5 ball</span></div>
+    <p id="pt"></p>
+    <p class="tag">Blok qo'shish:</p>
+    <div class="pal" id="pal"></div>
+    <div id="rows"></div>
+    <p><button id="clr">Sxemani tozalash</button></p>
+    <div class="svgbox" id="svg"></div>
+    <div class="nav"><button id="pprev">Oldingi masala</button><button id="pnext" class="p">Keyingi masala</button></div>
+  </div>
+  <button id="toQuiz">Testlarga qaytish</button>
+</section>
+
+<section id="res" class="hidden">
+  <h1>Natija varaqasi</h1>
+  <div class="card">
+    <p id="rwho"></p><div class="score" id="rtot"></div><p id="rgr"></p>
+    <p id="rq"></p><p id="rp"></p>
+  </div>
+  <div id="detail"></div>
+  <p><button onclick="print()">Chop etish / PDF</button> <button class="p" onclick="location.reload()">Yangi test</button></p>
+</section>
+</main>
+
+<script>
+/* ===== Savollar bazasi: [savol, to'g'ri javob, xato1, xato2, xato3] ===== */
+var BANK0=[
+["Kompyuterning \"miyasi\" deb qaysi qurilma aytiladi?","Protsessor","Monitor","Klaviatura","Sichqoncha"],
+["RAM nima?","Tezkor xotira","Doimiy xotira","Video karta","Quvvat bloki"],
+["Monitor qanday qurilma?","Chiqarish qurilmasi","Kiritish qurilmasi","Saqlash qurilmasi","Tarmoq qurilmasi"],
+["Klaviatura qanday qurilma?","Kiritish qurilmasi","Chiqarish qurilmasi","Xotira qurilmasi","Aloqa qurilmasi"],
+["Ma'lumotlar doimiy saqlanadigan qurilma qaysi?","SSD yoki HDD","RAM","Kesh xotira","Protsessor"],
+["CPU qisqartmasi nimani anglatadi?","Markaziy protsessor","Operativ xotira","Video adapter","Tarmoq kartasi"],
+["Operatsion tizimga misol qaysi?","Windows","Chrome","Word","Paint"],
+["git init buyrug'i nima qiladi?","Yangi repozitoriy yaratadi","Fayllarni GitHub'ga yuboradi","Repozitoriyni nusxalaydi","O'zgarishlarni o'chiradi"],
+["git add . buyrug'i nima qiladi?","Barcha o'zgarishlarni commit uchun tayyorlaydi","Repozitoriyni o'chiradi","Serverdan yuklab oladi","Branch yaratadi"],
+["git commit -m \"matn\" nima qiladi?","O'zgarishlarni izoh bilan saqlaydi","Faylni o'chiradi","Internetga yuboradi","Repozitoriyni klonlaydi"],
+["git push nima qiladi?","Commitlarni GitHub'ga yuboradi","Commitlarni GitHub'dan oladi","Holatni ko'rsatadi","Yangi papka yaratadi"],
+["git clone nima qiladi?","Masofaviy repozitoriy nusxasini yuklaydi","Faylni tahrirlaydi","Branchni o'chiradi","Commitni bekor qiladi"],
+["git status nimani ko'rsatadi?","Fayllarning joriy holatini","Internet tezligini","Foydalanuvchi parolini","Disk hajmini"],
+["Algoritm nima?","Masalani yechish uchun ketma-ket buyruqlar","Dasturlash tili","Kompyuter qurilmasi","Internet sayti"],
+["Chiziqli algoritmda amallar qanday bajariladi?","Ketma-ket, tartib bilan","Shartga qarab tanlanadi","Takror-takror","Tasodifiy tartibda"],
+["Tarmoqlanuvchi algoritmda nima bo'ladi?","Shart asosida yo'l tanlanadi","Amallar faqat ketma-ket","Dastur to'xtamaydi","Faqat kiritish bajariladi"],
+["Blok-sxemada romb nimani bildiradi?","Shart (Ha / Yo'q)","Kiritish / chiqarish","Hisoblash","Boshlash"],
+["Blok-sxemada parallelogram nimani bildiradi?","Kiritish / chiqarish","Shart","Hisoblash","Tugatish"],
+["Blok-sxemada to'g'ri to'rtburchak nimani bildiradi?","Hisoblash","Shart","Kiritish","Boshlash"],
+["Flowgorithm'dagi Declare bloki nima uchun kerak?","O'zgaruvchilarni e'lon qilish uchun","Natijani chiqarish uchun","Shartni tekshirish uchun","Dasturni tugatish uchun"],
+["Declare blokida o'zgaruvchi turiga misol qaysi?","Integer","Router","Monitor","Commit"],
+["n % 2 == 0 sharti nimani tekshiradi?","Son juftligini","Son manfiyligini","Son kattaligini","Son kvadratini"],
+["IP-manzil nima?","Tarmoqdagi qurilmaning manzili","Sayt dizayni","Kompyuter parolli","Fayl nomi"],
+["Router vazifasi nima?","Tarmoqlarni bog'lash va trafikni yo'naltirish","Matn yozish","Rasm chizish","Ovoz yozish"],
+["Brauzer nima?","Veb-sahifalarni ko'rsatuvchi dastur","Antivirus","Tarmoq kabeli","Protsessor turi"]
+];
+var NQ=String.raw`Printer qanday qurilma?|Chiqarish qurilmasi|Kiritish qurilmasi|Xotira qurilmasi|Hisoblash qurilmasi
+Skaner qanday qurilma?|Kiritish qurilmasi|Chiqarish qurilmasi|Aloqa qurilmasi|Saqlash qurilmasi
+Sichqoncha qanday qurilma?|Kiritish qurilmasi|Chiqarish qurilmasi|Xotira qurilmasi|Tarmoq qurilmasi
+Mikrofon qanday qurilma?|Kiritish qurilmasi|Chiqarish qurilmasi|Saqlash qurilmasi|Hisoblash qurilmasi
+Karnay (dinamik) qanday qurilma?|Chiqarish qurilmasi|Kiritish qurilmasi|Xotira qurilmasi|Hisoblash qurilmasi
+Veb-kamera qanday qurilma?|Kiritish qurilmasi|Chiqarish qurilmasi|Saqlash qurilmasi|Quvvat qurilmasi
+Proyektor qanday qurilma?|Chiqarish qurilmasi|Kiritish qurilmasi|Saqlash qurilmasi|Aloqa qurilmasi
+Sensorli ekran qanday qurilma?|Kiritish va chiqarish qurilmasi|Faqat kiritish qurilmasi|Faqat chiqarish qurilmasi|Faqat saqlash qurilmasi
+Flesh-xotira nima uchun kerak?|Ma'lumotni olib yurish va saqlash|Ma'lumotni chop etish|Tasvirni kattalashtirish|Tarmoqni kuchaytirish
+Quvvat bloki nima qiladi?|Kompyuterni elektr bilan ta'minlaydi|Ma'lumotni saqlaydi|Tasvir chiqaradi|Internetga ulaydi
+Tizim blokining ichida nima joylashgan?|Ona plata, protsessor, xotira|Faqat monitor|Faqat klaviatura|Faqat printer
+Ona plata vazifasi nima?|Barcha qurilmalarni o'zaro bog'laydi|Faqat tovush chiqaradi|Faqat rasm chop etadi|Faqat sovitadi
+Video karta nima uchun kerak?|Tasvirni qayta ishlash va chiqarish|Tovush yozish|Internetga ulanish|Quvvat berish
+Kuler (sovutgich) nima qiladi?|Qizigan qismlarni sovitadi|Ma'lumot saqlaydi|Tasvir chiqaradi|Tarmoqqa ulaydi
+Tovush kartasi nima qiladi?|Ovozni qayta ishlaydi|Tasvirni qayta ishlaydi|Fayl saqlaydi|Tarmoq ochadi
+1 bayt necha bitga teng?|8|4|16|10
+1 Kilobayt taxminan nechta baytga teng?|1024|100|1000000|512
+1 Megabayt nechta kilobaytga teng?|1024|100|512|2048
+Bit nima?|Axborotning eng kichik birligi|8 baytlik birlik|Xotira turi|Dastur nomi
+Ikkilik sanoq tizimida qaysi raqamlar ishlatiladi?|0 va 1|0 dan 9 gacha|1 va 2|0 dan 7 gacha
+Von Neyman arxitekturasida dastur qayerda saqlanadi?|Xotirada|Monitorda|Printerda|Klaviaturada
+Protsessor qaysi qismlardan iborat?|Arifmetik-mantiqiy va boshqarish qurilmasidan|Monitor va klaviaturadan|Printer va skanerdan|Router va modemdan
+ROM xotira xususiyati qanday?|Faqat o'qiladi, o'chganda saqlanadi|Faqat yoziladi|O'chganda tozalanadi|Faqat tasvir saqlaydi
+RAM xotira xususiyati qanday?|Kompyuter o'chganda ma'lumot yo'qoladi|Ma'lumot doim saqlanadi|Faqat o'qiladi|Faqat tasvir saqlaydi
+Kesh xotira nima uchun kerak?|Protsessor ishini tezlashtirish|Fayllarni chop etish|Internetga ulanish|Tovush chiqarish
+Protsessor takt chastotasi nimada o'lchanadi?|Gersda (GHz)|Baytda|Pikselda|Vattda
+Monitor tasviri eng kichik nuqtasi nima deyiladi?|Piksel|Bayt|Gers|Bit
+Ikkilik 101 soni o'nlikda nechaga teng?|5|3|6|7
+Ikkilik 10 soni o'nlikda nechaga teng?|2|1|3|10
+O'nlik 4 soni ikkilikda qanday yoziladi?|100|11|101|110
+BIOS vazifasi nima?|Yoqilganda qurilmalarni tekshiradi|Rasm chizadi|Matn tahrirlaydi|Internetga ulaydi
+Dasturiy ta'minot nima?|Kompyuter dasturlari majmui|Kompyuter qurilmalari|Tarmoq kabellari|Elektr simlari
+Apparat ta'minot nima?|Kompyuterning jismoniy qurilmalari|Kompyuter dasturlari|Internet saytlar|Fayllar
+.txt kengaytmali fayl qanday fayl?|Matn fayli|Rasm fayli|Video fayl|Dastur fayli
+Papka (katalog) nima uchun kerak?|Fayllarni tartibli saqlash|Fayllarni o'chirish|Tarmoqqa ulanish|Rasm chizish
+git branch nima qiladi?|Branchlarni ko'rsatadi yoki yaratadi|Faylni o'chiradi|GitHub'ga kiradi|Parolni o'zgartiradi
+git checkout (switch) nima qiladi?|Boshqa branchga o'tadi|Fayl yaratadi|Faylni nusxalaydi|Dasturni yopadi
+git merge nima qiladi?|Branchlarni birlashtiradi|Faylni o'chiradi|Repozitoriy yaratadi|Rasm yuklaydi
+git pull nima qiladi?|Masofaviy o'zgarishlarni olib keladi|O'zgarishlarni yuboradi|Branchni o'chiradi|Fayl yaratadi
+git log nimani ko'rsatadi?|Commitlar tarixini|Internet tezligini|Fayl hajmini|Parolni
+git diff nimani ko'rsatadi?|Fayllardagi o'zgarishlarni|Internet manzilini|Foydalanuvchi ismini|Disk hajmini
+git remote add origin nima qiladi?|Masofaviy repozitoriyni bog'laydi|Faylni o'chiradi|Branch yaratadi|Commitni bekor qiladi
+git config --global user.name nima uchun?|Foydalanuvchi ismini o'rnatish|Parolni o'chirish|Branch yaratish|Repozitoriyni o'chirish
+git rm nima qiladi?|Faylni repozitoriydan o'chiradi|Fayl yaratadi|Branch ochadi|Push qiladi
+git reset nima qiladi?|O'zgarishlarni orqaga qaytaradi|Yangi fayl yaratadi|GitHub'ga yuboradi|Papka ochadi
+GitHub'dagi Fork nima?|Repozitoriyning o'z akkauntingizdagi nusxasi|Repozitoriyni o'chirish|Parolni tiklash|Fayl yuklash
+.gitignore fayli nima uchun kerak?|Git kuzatmaydigan fayllarni belgilash|Faylni o'chirish|Parolni saqlash|Rasm yuklash
+README.md fayli nima uchun yoziladi?|Loyiha haqida ma'lumot berish|Dasturni o'chirish|Parolni saqlash|Tarmoq sozlash
+Git nima?|Versiyalarni boshqarish tizimi|Brauzer|Antivirus|Operatsion tizim
+GitHub nima?|Git repozitoriylari uchun onlayn xizmat|Matn muharriri|Tarmoq kabeli|Kompyuter qurilmasi
+Repozitoriy nima?|Loyiha fayllari va tarixi saqlanadigan joy|Kompyuter qurilmasi|Internet brauzer|Tarmoq turi
+Commit nima?|O'zgarishlarning saqlangan nuqtasi|Faylni o'chirish|Internet manzili|Parol
+git add fayl.txt nima qiladi?|Bitta faylni commitga tayyorlaydi|Barcha fayllarni o'chiradi|Branch yaratadi|Serverga yuboradi
+Algoritm xossalaridan biri qaysi?|Aniqlik|Tasodifiylik|Cheksizlik|Murakkablik
+Algoritmning tushunarlilik xossasi nimani bildiradi?|Ijrochiga tushunarli buyruqlardan iborat bo'lishi|Natijasi har xil bo'lishi|Cheksiz davom etishi|Faqat bitta amal bo'lishi
+Algoritmning cheklilik xossasi nimani bildiradi?|Cheklangan qadamdan so'ng tugashi|Hech qachon tugamasligi|Faqat bir qadam bo'lishi|Natijasiz bo'lishi
+Blok-sxemada oval nimani bildiradi?|Boshlash yoki tugatish|Shart|Hisoblash|Kiritish
+Blok-sxemada o'q nimani ko'rsatadi?|Amallar ketma-ketligini|Shartni|O'zgaruvchi turini|Kompyuter nomini
+Siklik algoritmda nima takrorlanadi?|Bir guruh amallar|Faqat boshlash|Faqat tugatish|Faqat izoh
+O'zgaruvchi nima?|Qiymat saqlanadigan nomlangan xotira joyi|Doimiy son|Dastur nomi|Qurilma nomi
+Integer turi nimani saqlaydi?|Butun sonlarni|Matnni|Kasr sonlarni|Rasmni
+String turi nimani saqlaydi?|Matnni|Butun sonni|Rasmni|Ovozni
+Real turi nimani saqlaydi?|Kasr sonlarni|Matnni|Rasmni|Faqat Ha/Yo'q
+Boolean turi qanday qiymat oladi?|True yoki False|Faqat son|Faqat matn|Faqat rasm
+Flowgorithm nima?|Blok-sxema asosida algoritm tuzish dasturi|Brauzer|Antivirus|O'yin
+Declare blokida nima yoziladi?|O'zgaruvchi nomi va turi|Faqat natija|Faqat shart|Faqat izoh
+Input bloki nima qiladi?|Foydalanuvchidan qiymat kiritadi|Natijani chiqaradi|Shartni tekshiradi|Dasturni tugatadi
+Output bloki nima qiladi?|Natijani ekranga chiqaradi|Qiymat kiritadi|O'zgaruvchi e'lon qiladi|Sikl boshlaydi
+Assign bloki nima qiladi?|O'zgaruvchiga qiymat beradi|Natija chiqaradi|Shartni tekshiradi|Faylni o'chiradi
+a = 5 va b = a + 2 bo'lsa, b nechaga teng?|7|5|2|10
+x = 10, keyin x = x + 1 bajarilsa, x nechaga teng?|11|10|1|9
+10 % 3 ifodasi nechaga teng?|1|3|0|10
+8 % 2 ifodasi nechaga teng?|0|1|2|4
+Real turidagi qiymatga misol qaysi?|3.14|25|Salom|7
+Shart bloki necha chiqish yo'liga ega?|2 (Ha va Yo'q)|1|3|4
+a > b sharti a=3, b=5 bo'lsa nima beradi?|False (Yo'q)|True (Ha)|3|5
+Tarmoqlanuvchi algoritm qaysi blokdan foydalanadi?|Shart (romb)|Faqat kiritish|Faqat oval|Faqat izoh
+Internet nima?|Butun dunyo kompyuter tarmoqlari birlashmasi|Bitta kompyuter|Dastur turi|Brauzer
+Modem vazifasi nima?|Signalni o'zgartirib internetga ulaydi|Rasm chop etadi|Tovush yozadi|Matn tahrirlaydi
+Wi-Fi nima?|Simsiz tarmoq texnologiyasi|Kabel turi|Dastur nomi|Xotira turi
+URL nima?|Veb-sahifa manzili|Kompyuter qismi|Fayl turi|Antivirus
+Domen nomi nima?|Saytning matnli manzili|Kompyuter paroli|Dastur nomi|Xotira turi
+Qidiruv tizimiga misol qaysi?|Google|Windows|Paint|Excel
+Elektron pochta manzilida qaysi belgi bo'ladi?|@|#|%|&
+Hosting nima?|Sayt fayllari saqlanadigan joy|Kompyuter qurilmasi|Tarmoq kabeli|Antivirus
+HTTP nima?|Veb-sahifa uzatish protokoli|Dastur nomi|Qurilma nomi|Fayl turi
+HTTPS ning HTTP dan farqi nimada?|Ma'lumot shifrlab uzatiladi|Tezroq ishlaydi|Faqat rasm uzatadi|Farqi yo'q
+LAN nima?|Mahalliy tarmoq|Global tarmoq|Dastur turi|Brauzer
+WAN nima?|Global (keng hududli) tarmoq|Bitta xona tarmog'i|Dastur turi|Qurilma turi
+Antivirus nima uchun kerak?|Zararli dasturlardan himoya qilish|Rasm chizish|Internetni tezlashtirish|Fayl chop etish
+Qaysi parol xavfsizroq?|Uzun, harf, raqam va belgili|Faqat ismingiz|123456|Tug'ilgan yilingiz
+Brauzerga misol qaysi?|Chrome|Word|Paint|Excel
+Switch (kommutator) vazifasi nima?|Mahalliy tarmoqdagi qurilmalarni ulaydi|Rasm chop etadi|Tovush chiqaradi|Matn tahrirlaydi
+Veb-sayt nima?|O'zaro bog'langan veb-sahifalar to'plami|Kompyuter qurilmasi|Operatsion tizim|Tarmoq kabeli
+Bulutli saqlash (cloud) nima?|Ma'lumotni internetdagi serverda saqlash|Faqat flesh xotira|Faqat printer|Faqat monitor
+Fishing (phishing) nima?|Aldov orqali ma'lumot o'g'irlash|Tarmoq tezlashishi|Fayl nusxalash|Rasm tahrirlash
+Mobil internet nima orqali ishlaydi?|Uyali aloqa tarmog'i|Faqat kabel|Faqat flesh|Faqat printer`.split("\n").map(function(l){return l.split("|")});
+var BANK=BANK0.concat(NQ);
+/* ===== Amaliy masalalar ===== */
+/* req: [blok turi, matnda bo'lishi kerak bo'lgan so'zlar (regex)] */
+var TASKS0=[
+{t:"Chiziqli algoritm. Ikki son a va b kiritiladi. Ularning yig'indisi S ni hisoblab chiqaring.",
+ req:[["decl","a.*b.*S|S.*a.*b"],["io","a.*b"],["proc","S\\s*=\\s*a\\s*\\+\\s*b|S\\s*=\\s*b\\s*\\+\\s*a"],["io","S"]]},
+{t:"Chiziqli algoritm. Doira radiusi r kiritiladi. Doira yuzi S = 3.14 * r * r ni hisoblang va chiqaring.",
+ req:[["decl","r.*S|S.*r"],["io","r"],["proc","S\\s*=\\s*3\\.14\\s*\\*\\s*r\\s*\\*\\s*r|S\\s*=\\s*r\\s*\\*\\s*r\\s*\\*\\s*3\\.14"],["io","S"]]},
+{t:"Tarmoqlanuvchi algoritm. Butun son n kiritiladi. Son juft bo'lsa \"Juft\", aks holda \"Toq\" deb chiqaring. (Sxema: e'lon, kiritish, shart, ikkala chiqarish.)",
+ req:[["decl","n"],["io","n"],["cond","n\\s*%\\s*2\\s*==\\s*0"],["io","Juft"],["io","Toq"]]},
+{t:"Tarmoqlanuvchi algoritm. Ikki son a va b kiritiladi. Ulardan kattasini chiqaring. (Sxema: e'lon, kiritish, shart a > b, ikkala chiqarish.)",
+ req:[["decl","a.*b|b.*a"],["io","a.*b"],["cond","a\\s*>\\s*b"],["io","a"],["io","b"]]},
+{t:"Tarmoqlanuvchi algoritm. Butun son n kiritiladi. Son 0 dan katta bo'lsa \"Musbat\", aks holda \"Manfiy\" deb chiqaring. (Sxema: e'lon, kiritish, shart n > 0, ikkala chiqarish.)",
+ req:[["decl","n"],["io","n"],["cond","n\\s*>\\s*0"],["io","Musbat"],["io","Manfiy"]]}
+];
+var NT=String.raw`Chiziqli algoritm. Kvadrat tomoni a kiritiladi. Kvadrat yuzi S = a * a ni hisoblang va chiqaring.##decl:a.*S|S.*a ; io:a ; proc:S\s*=\s*a\s*\*\s*a ; io:S
+Chiziqli algoritm. To'g'ri to'rtburchak tomonlari a va b kiritiladi. Yuzi S = a * b ni hisoblab chiqaring.##decl:a.*b ; io:a.*b ; proc:S\s*=\s*a\s*\*\s*b|S\s*=\s*b\s*\*\s*a ; io:S
+Chiziqli algoritm. To'g'ri to'rtburchak tomonlari a va b kiritiladi. Perimetri P = 2 * (a + b) ni hisoblab chiqaring.##decl:a.*b ; io:a.*b ; proc:P\s*=\s*2\s*\*\s*\(\s*(a\s*\+\s*b|b\s*\+\s*a)\s*\)|P\s*=\s*2\s*\*\s*a\s*\+\s*2\s*\*\s*b ; io:P
+Chiziqli algoritm. Ikki son a va b kiritiladi. Ayirma R = a - b ni hisoblab chiqaring.##decl:a.*b ; io:a.*b ; proc:R\s*=\s*a\s*-\s*b ; io:R
+Chiziqli algoritm. Ikki son a va b kiritiladi. O'rta arifmetik S = (a + b) / 2 ni hisoblab chiqaring.##decl:a.*b ; io:a.*b ; proc:S\s*=\s*\(\s*a\s*\+\s*b\s*\)\s*/\s*2 ; io:S
+Chiziqli algoritm. Uchburchak asosi a va balandligi h kiritiladi. Yuzi S = a * h / 2 ni hisoblab chiqaring.##decl:a.*h ; io:a.*h ; proc:S\s*=\s*a\s*\*\s*h\s*/\s*2|S\s*=\s*\(\s*a\s*\*\s*h\s*\)\s*/\s*2|S\s*=\s*0\.5\s*\*\s*a\s*\*\s*h ; io:S
+Chiziqli algoritm. Kub qirrasi a kiritiladi. Hajmi V = a * a * a ni hisoblab chiqaring.##decl:a.*V|V.*a ; io:a ; proc:V\s*=\s*a\s*\*\s*a\s*\*\s*a ; io:V
+Chiziqli algoritm. Masofa k kilometr kiritiladi. Uni metrga o'tkazing: m = k * 1000.##decl:k.*m|m.*k ; io:k ; proc:m\s*=\s*k\s*\*\s*1000|m\s*=\s*1000\s*\*\s*k ; io:m
+Chiziqli algoritm. Soat h kiritiladi. Uni daqiqaga o'tkazing: m = h * 60.##decl:h.*m|m.*h ; io:h ; proc:m\s*=\s*h\s*\*\s*60|m\s*=\s*60\s*\*\s*h ; io:m
+Chiziqli algoritm. Radius r kiritiladi. Aylana uzunligi L = 2 * 3.14 * r ni hisoblab chiqaring.##decl:r.*L|L.*r ; io:r ; proc:L\s*=\s*2\s*\*\s*3\.14\s*\*\s*r|L\s*=\s*3\.14\s*\*\s*2\s*\*\s*r|L\s*=\s*2\s*\*\s*r\s*\*\s*3\.14 ; io:L
+Tarmoqlanuvchi algoritm. Yosh y kiritiladi. y >= 18 bo'lsa "Katta", aks holda "Kichik" deb chiqaring.##decl:y ; io:y ; cond:y\s*>=\s*18 ; io:Katta ; io:Kichik
+Tarmoqlanuvchi algoritm. Ball b kiritiladi. b >= 56 bo'lsa "Qabul", aks holda "Rad" deb chiqaring.##decl:b ; io:b ; cond:b\s*>=\s*56 ; io:Qabul ; io:Rad
+Tarmoqlanuvchi algoritm. Ikki son a va b kiritiladi. a == b bo'lsa "Teng", aks holda "Teng emas" deb chiqaring.##decl:a.*b ; io:a.*b ; cond:a\s*==\s*b ; io:Teng ; io:Teng emas
+Tarmoqlanuvchi algoritm. Son n kiritiladi. n % 5 == 0 bo'lsa "Ha", aks holda "Yoq" deb chiqaring.##decl:n ; io:n ; cond:n\s*%\s*5\s*==\s*0 ; io:Ha ; io:Yo.?q
+Tarmoqlanuvchi algoritm. Son n kiritiladi. n < 0 bo'lsa "Manfiy", aks holda "Manfiy emas" deb chiqaring.##decl:n ; io:n ; cond:n\s*<\s*0 ; io:Manfiy ; io:Manfiy emas
+Tarmoqlanuvchi algoritm. Ikki son a va b kiritiladi. a < b bo'lsa a ni, aks holda b ni chiqaring (kichigi).##decl:a.*b ; io:a.*b ; cond:a\s*<\s*b ; io:a ; io:b
+Tarmoqlanuvchi algoritm. Son n kiritiladi. n > 100 bo'lsa "Katta", aks holda "Kichik" deb chiqaring.##decl:n ; io:n ; cond:n\s*>\s*100 ; io:Katta ; io:Kichik
+Tarmoqlanuvchi algoritm. Harorat t kiritiladi. t < 0 bo'lsa "Sovuq", aks holda "Iliq" deb chiqaring.##decl:t ; io:t ; cond:t\s*<\s*0 ; io:Sovuq ; io:Iliq
+Tarmoqlanuvchi algoritm. Tezlik v kiritiladi. v > 60 bo'lsa "Jarima", aks holda "Ruxsat" deb chiqaring.##decl:v ; io:v ; cond:v\s*>\s*60 ; io:Jarima ; io:Ruxsat
+Aralash algoritm. Ikki son a va b kiritiladi. s = a + b ni hisoblang. s > 10 bo'lsa "Katta", aks holda "Kichik" deb chiqaring.##decl:a.*b.*s|s.*a.*b ; io:a.*b ; proc:s\s*=\s*a\s*\+\s*b|s\s*=\s*b\s*\+\s*a ; cond:s\s*>\s*10 ; io:Katta ; io:Kichik`.split("\n").map(function(l){var p=l.split("##");return{t:p[0],req:p[1].split(" ; ").map(function(s){var i=s.indexOf(":");return[s.slice(0,i).trim(),s.slice(i+1).trim()]})}});
+var ALLT=TASKS0.concat(NT),TASKS=[];
+var TYPES={decl:["Declare","O'zgaruvchi e'lon qilish","var"],io:["Kiritish / Chiqarish","Kiritish yoki chiqarish","var"],
+proc:["Hisoblash","Hisoblash","var"],cond:["Shart","Shart (Ha / Yo'q)","var"],oval:["Oval","Izoh / holat","var"]};
+var HINT={decl:"a, b, S : Integer",io:"a, b  yoki  Chiqarish: S",proc:"S = a + b",cond:"n % 2 == 0",oval:"Izoh"};
+var COL={decl:"--decl",io:"--io",proc:"--proc",cond:"--cond",oval:"--oval"};
+
+var $=function(i){return document.getElementById(i)};
+function show(id){["start","quiz","prac","res"].forEach(function(s){$(s).classList.toggle("hidden",s!==id)})}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+
+var Q=[],qi=0,ans=[],ti=0,flows=[[],[],[],[],[]],left=90*60,timer,name="",cls="";
+
+$("go").onclick=function(){
+  name=$("nm").value.trim();cls=$("cl").value;
+  if(!name||!cls){$("err").classList.remove("hidden");return}
+  Q=shuffle(BANK).slice(0,25).map(function(r){return{q:r[0],c:r[1],o:shuffle(r.slice(1))}});
+  ans=new Array(Q.length).fill(null);
+  TASKS=shuffle(ALLT).slice(0,5);flows=[[],[],[],[],[]];
+  $("who").textContent=$("who2").textContent=name+" ("+cls+")";
+  show("quiz");drawQ();
+  timer=setInterval(function(){left--;var t=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");
+    $("tm").textContent=$("tm2").textContent=t;if(left<=0)finish()},1000);
+};
+function drawQ(){
+  var q=Q[qi];$("qn").textContent=(qi+1)+" / "+Q.length+"-savol";$("qt").textContent=q.q;
+  $("qo").innerHTML="";
+  q.o.forEach(function(t){var b=document.createElement("button");b.className="opt"+(ans[qi]===t?" sel":"");b.textContent=t;
+    b.onclick=function(){ans[qi]=t;drawQ()};$("qo").appendChild(b)});
+  $("map").innerHTML="";
+  Q.forEach(function(_,i){var b=document.createElement("button");b.textContent=i+1;if(ans[i])b.className="done";
+    b.onclick=function(){qi=i;drawQ()};$("map").appendChild(b)});
+}
+$("prev").onclick=function(){if(qi>0){qi--;drawQ()}};
+$("next").onclick=function(){if(qi<Q.length-1){qi++;drawQ()}else{openPrac()}};
+$("toPrac").onclick=openPrac;$("toQuiz").onclick=function(){show("quiz");drawQ()};
+function openPrac(){show("prac");drawP()}
+
+/* ===== Blok-sxema muharriri ===== */
+function drawP(){
+  $("pn").textContent="Masala "+(ti+1)+" / "+TASKS.length;$("pt").textContent=TASKS[ti].t;
+  var pal=$("pal");pal.innerHTML="";
+  Object.keys(TYPES).forEach(function(k){var b=document.createElement("button");
+    b.style.borderLeftColor="var("+COL[k]+")";b.textContent="+ "+TYPES[k][0];
+    b.onclick=function(){flows[ti].push({t:k,x:""});drawP()};pal.appendChild(b)});
+  var rows=$("rows");rows.innerHTML="";
+  flows[ti].forEach(function(bl,i){
+    var d=document.createElement("div");d.className="row";
+    d.innerHTML='<span class="tag" style="color:var('+COL[bl.t]+')">'+TYPES[bl.t][0]+'</span>';
+    var inp=document.createElement("input");inp.value=bl.x;inp.placeholder=HINT[bl.t];inp.setAttribute("aria-label",TYPES[bl.t][0]+" matni");
+    inp.oninput=function(){bl.x=inp.value;drawSvg()};d.appendChild(inp);
+    [["↑",-1],["↓",1]].forEach(function(m){var b=document.createElement("button");b.textContent=m[0];b.setAttribute("aria-label",m[1]<0?"Yuqoriga":"Pastga");
+      b.onclick=function(){var j=i+m[1];if(j<0||j>=flows[ti].length)return;var a=flows[ti];var t=a[i];a[i]=a[j];a[j]=t;drawP()};d.appendChild(b)});
+    var x=document.createElement("button");x.textContent="✕";x.setAttribute("aria-label","O'chirish");
+    x.onclick=function(){flows[ti].splice(i,1);drawP()};d.appendChild(x);rows.appendChild(d);
+  });
+  if(!flows[ti].length)rows.innerHTML='<p style="color:var(--mut)">Yuqoridagi tugmalar bilan blok qo\'shing. Boshlash va Tugash bloklari avtomatik chiqadi.</p>';
+  drawSvg();
+}
+function drawSvg(){
+  var seq=[{t:"oval",x:"Boshlash",fix:1}].concat(flows[ti],[{t:"oval",x:"Tugash",fix:1}]);
+  var W=320,H=seq.length*76+10,s='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Blok-sxema"><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="currentColor"/></marker></defs><g style="color:var(--mut)" font-family="system-ui,sans-serif" font-size="13" text-anchor="middle">';
+  seq.forEach(function(b,i){
+    var cy=40+i*76,cx=W/2,c="var("+COL[b.t]+")",tx=esc(b.x||"...").slice(0,34);
+    if(i<seq.length-1)s+='<line x1="'+cx+'" y1="'+(cy+24)+'" x2="'+cx+'" y2="'+(cy+52)+'" stroke="currentColor" stroke-width="2" marker-end="url(#ar)"/>';
+    var f='fill="var(--card)" stroke="'+c+'" stroke-width="2.5"';
+    if(b.t==="oval")s+='<ellipse cx="'+cx+'" cy="'+cy+'" rx="70" ry="22" '+f+'/>';
+    else if(b.t==="io")s+='<polygon points="'+(cx-100)+','+(cy+24)+' '+(cx-80)+','+(cy-24)+' '+(cx+100)+','+(cy-24)+' '+(cx+80)+','+(cy+24)+'" '+f+'/>';
+    else if(b.t==="cond")s+='<polygon points="'+cx+','+(cy-30)+' '+(cx+110)+','+cy+' '+cx+','+(cy+30)+' '+(cx-110)+','+cy+'" '+f+'/>';
+    else{s+='<rect x="'+(cx-95)+'" y="'+(cy-24)+'" width="190" height="48" rx="4" '+f+'/>';
+      if(b.t==="decl")s+='<line x1="'+(cx-83)+'" y1="'+(cy-24)+'" x2="'+(cx-83)+'" y2="'+(cy+24)+'" stroke="'+c+'" stroke-width="2"/><line x1="'+(cx+83)+'" y1="'+(cy-24)+'" x2="'+(cx+83)+'" y2="'+(cy+24)+'" stroke="'+c+'" stroke-width="2"/>'}
+    var lab=b.t==="decl"?"Declare "+tx:tx;
+    s+='<text x="'+cx+'" y="'+(cy+4)+'" fill="var(--tx)" style="fill:var(--tx)">'+lab+'</text>';
+  });
+  $("svg").innerHTML=s+"</g></svg>";
+}
+$("clr").onclick=function(){flows[ti]=[];drawP()};
+$("pprev").onclick=function(){if(ti>0){ti--;drawP()}};
+$("pnext").onclick=function(){if(ti<TASKS.length-1){ti++;drawP()}else if(confirm("Testni yakunlaysizmi?"))finish()};
+$("fin1").onclick=$("fin2").onclick=function(){if(confirm("Testni yakunlaysizmi?"))finish()};
+
+/* ===== Tekshirish ===== */
+function checkTask(i){
+  var req=TASKS[i].req,fl=flows[i],pos=0,hit=0,miss=[];
+  req.forEach(function(r){
+    var found=-1,re=new RegExp(r[1],"i");
+    for(var k=pos;k<fl.length;k++){if(fl[k].t===r[0]&&re.test(fl[k].x)){found=k;break}}
+    if(found>=0){hit++;pos=found+1}else miss.push(TYPES[r[0]][0]+" bloki ("+r[1].split("|")[0].replace(/\\s\*|\\/g," ").trim()+")");
+  });
+  return{hit:hit,total:req.length,miss:miss};
+}
+function finish(){
+  clearInterval(timer);
+  var ok=Q.filter(function(q,i){return ans[i]===q.c}).length,qs=ok*3,ps=0,det="";
+  var pts=[5,5,5,5,5];
+  TASKS.forEach(function(t,i){var r=checkTask(i),p=Math.round(pts[i]*r.hit/r.total);ps+=p;
+    det+='<div class="card"><strong>'+(i+1)+"-masala: "+p+" / "+pts[i]+" ball</strong><p>"+esc(t.t)+"</p>"+
+      (r.miss.length?'<p style="color:var(--bad)">Yetishmaydi: '+esc(r.miss.join(", "))+"</p>":'<p style="color:var(--ok)">Sxema to\'liq va tartibli.</p>')+"</div>"});
+  var tot=qs+ps,g=tot>=86?5:tot>=71?4:tot>=56?3:2,used=90*60-left;
+  det=Q.map(function(q,i){var good=ans[i]===q.c;
+    return '<div class="card"><strong>'+(i+1)+". "+esc(q.q)+'</strong><p style="color:var(--'+(good?"ok":"bad")+')">Sizning javob: '+esc(ans[i]||"javob berilmagan")+"</p>"+(good?"":"<p>To'g'ri javob: "+esc(q.c)+"</p>")+"</div>"}).join("")
+    .replace(/^/,"<h2>Amaliy qism tahlili</h2>"+det+"<h2>Test javoblari</h2>");
+  $("rwho").textContent=name+", "+cls+", sarflangan vaqt: "+Math.floor(used/60)+" daqiqa";
+  $("rtot").textContent=tot+" / 100";$("rgr").textContent="Baho: "+g;
+  $("rq").textContent="Testlar: "+qs+" / 75 ("+ok+" ta to'g'ri)";$("rp").textContent="Blok-sxema: "+ps+" / 25";
+  $("detail").innerHTML=det;show("res");scrollTo(0,0);
+}
+</script>
+</body>
+</html>
